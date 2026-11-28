@@ -1,15 +1,8 @@
 {
-    "main": "src/VFTGen/Main.php",
+    "main": "src/vftgen/Main.php",
     "output": "build/VFTGen.phar",
     "directories": [
         "src/"
-    ],
-    "finder": [
-        {
-            "name": "*.php",
-            "exclude": ["tests/", "vendor/"],
-            "in": "."
-        }
     ],
     "compression": "GZ",
     "compactors": [
