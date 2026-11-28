@@ -1,0 +1,20 @@
+name: VFTGen
+version: 1.6.3
+api: 2.0.0
+geniapi: 1.7.3
+main: vftgen\Main
+author: rpg636zjhi
+description: "Vanilla Flavor Terrain Generator — MCPE 0.14.1 world generation for PocketMine/Genisys"
+website: "https://github.com/rpg636zjhi/VFTGen"
+
+permissions:
+  vftgen.use:
+    default: op
+    description: "使用 /vftgen 命令"
+
+commands:
+  vftgen:
+    description: "VFTGen 地形生成器"
+    usage: "/vftgen [findbiome|map|gen|pop|biome|holes]"
+    permission: vftgen.use
+    aliases: [vanillagen]

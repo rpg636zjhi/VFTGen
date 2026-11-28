@@ -1,0 +1,26 @@
+# VFTGen — Vanilla Flavor Terrain Generator
+# https://github.com/rpg636zjhi/VFTGen
+# GNU Affero General Public License v3.0
+
+# 严格 float32 舍入（更接近原版，慢约 10-15%）；false = double，更快
+exact-float: false
+
+features:
+  # 洞穴（LargeCaveFeature）
+  caves: true
+  # 矿物、沙/黏土/沙砾团
+  ores: true
+  # 树木、花草、蘑菇、甘蔗、南瓜、湖岸装饰
+  vegetation: true
+  # 地表水湖 / 岩浆湖
+  lakes: true
+
+structures:
+  # 村庄（含水井、道路、房屋）
+  villages: true
+  # 废弃矿井
+  mineshafts: true
+  # 要塞（位置依赖村庄判定）
+  strongholds: true
+  # 沙漠神殿 / 沼泽小屋
+  temples: true
