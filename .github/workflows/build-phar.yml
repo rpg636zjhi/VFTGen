@@ -3,15 +3,16 @@ name: Build and Release PHAR
 on:
   push:
     tags:
-      - 'v*' # 推送 v1.0.0 这类标签时触发
-  workflow_dispatch: # 支持在Actions页面手动触发
+      - 'v*'          # 推 v1.0.0 这类标签时触发
+  workflow_dispatch:  # 支持在 Actions 页面手动触发
 
 permissions:
-  contents: write # 需要写入权限来上传Release附件
+  contents: write     # 上传 Release 附件需要写权限
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -19,22 +20,31 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '7.4' # 根据你的项目要求调整，如 7.0~7.3
+          php-version: '8.2'          # Box 要求 ^8.2，构建环境用 8.2
           extensions: phar, zlib
-          ini-values: phar.readonly=0 # 关键：必须关闭只读模式才能构建PHAR
+          ini-values: phar.readonly=0 # 构建 PHAR 必须关闭只读
 
       - name: Download Box
         run: |
           curl -fsSL https://github.com/box-project/box/releases/latest/download/box.phar -o box.phar
           chmod +x box.phar
 
+      - name: Verify Box
+        run: php box.phar --version
+
       - name: Build PHAR
         run: php box.phar compile
+
+      - name: Upload build artifact (手动触发也能下载)
+        uses: actions/upload-artifact@v4
+        with:
+          name: VFTGen-phar
+          path: build/VFTGen.phar
 
       - name: Upload PHAR to Release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: build/VFTGen.phar # 与 box.json 中的 output 保持一致
+          files: build/VFTGen.phar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
